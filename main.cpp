@@ -1,41 +1,49 @@
-#include <iostream>
+
 #include <raylib.h>
 
-using namespace std;
+class main
+{
+
+    public:
+    float x,y;
+    int speed_x ,speed_y;
+    
+    
+};
+
+
 
 int main () {
 
-    const int SCREEN_WIDTH = 800;
-    const int SCREEN_HEIGHT = 600;
-    int ball_x = 100;
-    int ball_y = 100;
-    int ball_speed_x = 5;
-    int ball_speed_y = 5;
-    int ball_radius = 15;
+    const int SCREEN_WIDTH = 1290;
+    const int SCREEN_HEIGHT = 800;
 
-    cout << "Hello World" << endl;
+    //Circle Cords
+    int circlef = SCREEN_HEIGHT /2 ; //circle x cords
+    int circlex = SCREEN_WIDTH /2 ; //circle y cords
 
-    InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "My first RAYLIB program!");
+
+    InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "PING PONG");
     SetTargetFPS(60);
 
     while (WindowShouldClose() == false){
-   
-        ball_x += ball_speed_x;
-        ball_y += ball_speed_y;
-
-        if(ball_x + ball_radius >= SCREEN_WIDTH || ball_x - ball_radius <= 0)
-        {
-            ball_speed_x *= -1;
-        }
-
-        if(ball_y + ball_radius >= SCREEN_HEIGHT || ball_y - ball_radius <= 0)
-        {
-            ball_speed_y *= -1;
-        }
+        //Events
         
+
+
+
+        //Update the game positions
+
+
+
+        //Draw
         BeginDrawing();
             ClearBackground(BLACK);
-            DrawCircle(ball_x,ball_y,ball_radius, WHITE);
+            DrawLine(SCREEN_WIDTH /2 , 0 ,SCREEN_WIDTH /2 , SCREEN_HEIGHT ,WHITE);
+            DrawCircle(circlex ,circlef ,20.0 ,WHITE);
+            DrawRectangle(10, SCREEN_HEIGHT /2 - 50, 10, 100,WHITE); // 
+            DrawRectangle(SCREEN_WIDTH -20 ,SCREEN_HEIGHT /2 - 50 ,10 ,100 ,WHITE); // -10 - 10 = -20 // 
+
         EndDrawing();
     }
 
