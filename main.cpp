@@ -1,13 +1,13 @@
 
 #include <raylib.h>
 
-class main
+class ball
 {
 
     public:
     float x,y;
     int speed_x ,speed_y;
-    
+    int radius
     
 };
 
